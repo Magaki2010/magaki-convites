@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Convite de aniversário, Raissa!</title>
+<meta name="description" content="15 anos!">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Convite de aniversário, Raissa!">
+<meta property="og:description" content="15 anos!">
+<meta property="og:image" content="https://convites.dpdns.org/preview-v4.png?v=3">
+<meta property="og:image:url" content="https://convites.dpdns.org/preview-v4.png?v=3">
+<meta property="og:image:secure_url" content="https://convites.dpdns.org/preview-v4.png?v=3">
+<meta property="og:image:alt" content="Convite de aniversário de 15 anos da Raissa">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="600">
+<meta property="og:image:height" content="1073">
+<meta property="og:url" content="https://convites.dpdns.org/convite.da.raissa">
+<meta property="og:site_name" content="Convite da Raissa">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Convite de aniversário, Raissa!">
+<meta name="twitter:description" content="15 anos!">
+<meta name="twitter:image" content="https://convites.dpdns.org/preview-v4.png?v=3">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#061b38}
+body{display:flex;justify-content:center;align-items:center}
+.stage{position:relative;width:min(100vw,576px);aspect-ratio:576/1030;overflow:hidden;background:#061b38}
+.cover,.final-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+#envelopeButton{position:absolute;left:39%;top:46%;width:16%;height:10%;border:0;background:transparent;cursor:pointer}
+#envelopeButton:focus-visible{outline:3px solid #fff;outline-offset:4px}
+#videoScreen{position:absolute;inset:0;background:#000;display:none;align-items:center;justify-content:center}
+#video{width:100%;height:100%;object-fit:contain;display:block}
+#finalScreen{position:absolute;inset:0;display:none;background:#061b38}
+.hotspot{position:absolute;display:block;text-decoration:none;cursor:pointer}
+.hotspot:focus-visible{outline:3px solid #fff;outline-offset:-4px;border-radius:50%}
+#locationLink{left:23.61%;top:83.59%;width:15.10%;height:12.23%}
+#rsvpLink{left:40.10%;top:83.59%;width:18.58%;height:12.23%}
+#giftLink{left:59.03%;top:83.59%;width:19.10%;height:12.23%}
+</style>
+</head>
+<body>
+<main class="stage" aria-label="Convite interativo">
+<img class="cover" src="../1.png" alt="Convite azul com envelope">
+<button id="envelopeButton" aria-label="Abrir envelope"></button>
+<section id="videoScreen" aria-live="polite">
+<video id="video" playsinline preload="auto"><source src="../2.mp4" type="video/mp4"></video>
+</section>
+<audio id="backgroundAudio" preload="auto"><source src="../blackswan.mp3" type="audio/mpeg"></audio>
+<section id="finalScreen" aria-live="polite">
+<img class="final-image" src="../final.png" alt="Convite final">
+<a class="hotspot" id="locationLink" href="https://www.google.com/maps/place/Recanto+Verde+Espa%C3%A7o+Fest/@-19.9103701%2C-44.1222453%2C15z/data=!4m6!3m5!1s0xa6ea92d676c2d3:0xeede845ead00edd4!8m2!3d-19.9103701!4d-44.1222453!16s%2Fg%2F11b7rxjvvt?entry=ttu&amp;g_ep=EgoyMDI2MTExOC4xIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener" aria-label="Como chegar"></a>
+<a class="hotspot" id="rsvpLink" href="https://api.whatsapp.com/send?phone=5531989021151&amp;text=Ol%C3%A1!%20Estou%20entrando%20em%20contato%20para%20confirmar%20minha%20presen%C3%A7a%20na%20festa" target="_blank" rel="noopener" aria-label="Confirmar presença"></a>
+<a class="hotspot" id="giftLink" href="../presentes.png" target="_blank" rel="noopener" aria-label="Sugestões de presentes"></a>
+</section>
+</main>
+<script>
+const button=document.getElementById('envelopeButton');
+const cover=document.querySelector('.cover');
+const videoScreen=document.getElementById('videoScreen');
+const video=document.getElementById('video');
+const finalScreen=document.getElementById('finalScreen');
+const backgroundAudio=document.getElementById('backgroundAudio');
+let opened=false;
+function showFinal(){
+  video.pause();
+  videoScreen.style.display='none';
+  finalScreen.style.display='block';
+  backgroundAudio.currentTime=0;
+  backgroundAudio.muted=false;
+  backgroundAudio.play().catch(()=>{});
+}
+button.addEventListener('click',async()=>{
+  if(opened)return;
+  opened=true;
+  button.style.display='none';
+  cover.style.display='none';
+  videoScreen.style.display='flex';
+  backgroundAudio.muted=true;
+  backgroundAudio.play().catch(()=>{});
+  try{await video.play();}catch(e){video.controls=true;}
+});
+video.addEventListener('ended',showFinal);
+video.addEventListener('error',showFinal);
+</script>
+</body>
+</html>
