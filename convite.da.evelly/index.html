@@ -49,7 +49,7 @@ body{display:flex;justify-content:center;align-items:center}
 <audio id="backgroundAudio" preload="auto"><source src="./som.mp3" type="audio/mpeg"></audio>
 <section id="finalScreen" aria-live="polite">
 <img class="final-image" src="./FINAL.png" alt="Convite final">
-<a class="hotspot" id="locationLink" href="https://maps.app.goo.gl/u4u9YMaSAApRpLsc6" target="_blank" rel="noopener" aria-label="Como chegar"></a>
+<a class="hotspot" id="locationLink" href="https://maps.app.goo.gl/e9XqTRuXGD5XgxWB8" target="_blank" rel="noopener" aria-label="Como chegar"></a>
 <a class="hotspot" id="rsvpLink" href="https://api.whatsapp.com/send?phone=5531991928817&amp;text=Ol%C3%A1!%20Estou%20entrando%20em%20contato%20para%20confirmar%20minha%20presen%C3%A7a%20na%20festa" target="_blank" rel="noopener" aria-label="Confirmar presença"></a>
 <a class="hotspot" id="giftLink" href="./presentes.png" target="_blank" rel="noopener" aria-label="Sugestões de presentes"></a>
 </section>
@@ -61,6 +61,7 @@ const videoScreen=document.getElementById('videoScreen');
 const video=document.getElementById('video');
 const finalScreen=document.getElementById('finalScreen');
 const backgroundAudio=document.getElementById('backgroundAudio');
+fetch('/api/content?slug=evelly').then(r=>r.json()).then(({invitation:i})=>{if(!i)return;document.title=i.title;document.querySelector('meta[name="description"]').content=i.description;document.querySelector('.stage').setAttribute('aria-label',i.title);document.querySelector('.cover').src=i.cover_image;document.querySelector('#video source').src=i.video_url;document.querySelector('#video').load();document.querySelector('.final-image').src=i.final_image;document.querySelector('#backgroundAudio source').src=i.audio_url;document.querySelector('#backgroundAudio').load();document.getElementById('locationLink').href=i.maps_url;document.getElementById('rsvpLink').href=i.rsvp_url;document.getElementById('giftLink').href=i.gifts_url}).catch(()=>{});
 let opened=false;
 function showFinal(){
   video.pause(); videoScreen.style.display='none'; finalScreen.style.display='block';
