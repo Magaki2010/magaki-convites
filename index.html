@@ -1,87 +1,103 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Convite de aniversário, Raissa!</title>
-<meta name="description" content="15 anos!">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Convite de aniversário, Raissa!">
-<meta property="og:description" content="15 anos!">
-<meta property="og:image" content="https://convites.dpdns.org/preview-v4.png?v=3">
-<meta property="og:image:url" content="https://convites.dpdns.org/preview-v4.png?v=3">
-<meta property="og:image:secure_url" content="https://convites.dpdns.org/preview-v4.png?v=3">
-<meta property="og:image:alt" content="Convite de aniversário de 15 anos da Raissa">
-<meta property="og:image:type" content="image/png">
-<meta property="og:image:width" content="600">
-<meta property="og:image:height" content="1073">
-<meta property="og:url" content="https://convites.dpdns.org/convite.da.raissa">
-<meta property="og:site_name" content="Convite da Raissa">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Convite de aniversário, Raissa!">
-<meta name="twitter:description" content="15 anos!">
-<meta name="twitter:image" content="https://convites.dpdns.org/preview-v4.png?v=3">
-<style>
-*{box-sizing:border-box}
-html,body{margin:0;min-height:100%;background:#061b38}
-body{display:flex;justify-content:center;align-items:center}
-.stage{position:relative;width:min(100vw,576px);aspect-ratio:576/1030;overflow:hidden;background:#061b38}
-.cover,.final-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-#envelopeButton{position:absolute;left:39%;top:46%;width:16%;height:10%;border:0;background:transparent;cursor:pointer}
-#envelopeButton:focus-visible{outline:3px solid #fff;outline-offset:4px}
-#videoScreen{position:absolute;inset:0;background:#000;display:none;align-items:center;justify-content:center}
-#video{width:100%;height:100%;object-fit:contain;display:block}
-#finalScreen{position:absolute;inset:0;display:none;background:#061b38}
-.hotspot{position:absolute;display:block;text-decoration:none;cursor:pointer}
-.hotspot:focus-visible{outline:3px solid #fff;outline-offset:-4px;border-radius:50%}
-#locationLink{left:23.61%;top:83.59%;width:15.10%;height:12.23%}
-#rsvpLink{left:40.10%;top:83.59%;width:18.58%;height:12.23%}
-#giftLink{left:59.03%;top:83.59%;width:19.10%;height:12.23%}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08111f">
+  <meta name="description" content="Convites interativos personalizados com vídeo, confirmação de presença, localização e sugestões de presentes.">
+  <title>Magaki Convites Interativos</title>
+  <style>
+    :root{--ink:#f7f8fb;--muted:#a8b3c6;--bg:#08111f;--panel:#111c2c;--panel2:#17253a;--line:rgba(255,255,255,.12);--gold:#f5c76b;--pink:#f28da8;--green:#87e0bd;--shadow:0 24px 70px rgba(0,0,0,.28)}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:radial-gradient(circle at 15% 0%,#253653 0,#08111f 42%),var(--bg);color:var(--ink);font:16px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    a{color:inherit}
+    .wrap{width:min(1160px,calc(100% - 40px));margin:0 auto}
+    .topbar{border-bottom:1px solid var(--line);background:rgba(8,17,31,.72);backdrop-filter:blur(16px);position:sticky;top:0;z-index:10}
+    .nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:800;letter-spacing:-.03em}
+    .brand-mark{display:grid;place-items:center;width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,var(--gold),var(--pink));color:#172033;font-weight:900;box-shadow:0 8px 28px rgba(242,141,168,.25)}
+    .nav-links{display:flex;align-items:center;gap:22px;color:var(--muted);font-size:.94rem}
+    .nav-links a{text-decoration:none}.nav-links a:hover{color:var(--ink)}
+    .hero{padding:86px 0 60px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:64px}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--gold);font-size:.76rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase}
+    
+    h1{font-size:clamp(2.6rem,5vw,5.1rem);line-height:.98;letter-spacing:-.07em;margin:18px 0 22px;max-width:660px}
+    .hero p{color:var(--muted);font-size:1.1rem;max-width:580px;margin:0 0 28px}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+    .btn{border:0;border-radius:13px;padding:13px 19px;font:inherit;font-weight:800;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .18s,box-shadow .18s,background .18s}
+    .btn:hover{transform:translateY(-2px)}.btn-primary{background:var(--gold);color:#1b2432;box-shadow:0 12px 30px rgba(245,199,107,.2)}.btn-secondary{background:rgba(255,255,255,.07);color:var(--ink);border:1px solid var(--line)}
+    .hero-note{margin-top:18px;color:#8090a7;font-size:.86rem}
+    .showcase{position:relative;min-height:485px;display:grid;place-items:center}
+    .showcase:before{content:"";position:absolute;width:80%;height:80%;border-radius:50%;background:radial-gradient(circle,rgba(242,141,168,.25),transparent 68%);filter:blur(8px)}
+    .card-preview{position:relative;width:min(330px,72%);aspect-ratio:9/16;overflow:hidden;border:8px solid #1d2a40;border-radius:27px;background:#243451;box-shadow:var(--shadow);transform:rotate(4deg);cursor:pointer}
+    .card-preview img{width:100%;height:100%;display:block;object-fit:cover}.card-preview video{width:100%;height:100%;object-fit:cover;display:none}
+    .play-badge{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:rgba(8,17,31,.82);border:1px solid rgba(255,255,255,.45);font-size:1.55rem;padding-left:4px;box-shadow:0 8px 26px rgba(0,0,0,.35)}
+    .floating-tag{position:absolute;right:3%;top:16%;padding:12px 16px;background:rgba(17,28,44,.9);border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow);color:var(--green);font-weight:800;transform:rotate(-5deg)}
+    .floating-tag small{display:block;color:var(--muted);font-weight:500;font-size:.72rem;margin-top:2px}
+    .section{padding:54px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:25px}.section h2{margin:0;font-size:2rem;letter-spacing:-.045em}.section-head p{margin:0;color:var(--muted)}
+    .product{display:grid;grid-template-columns:minmax(280px,.9fr) 1.1fr;gap:0;background:linear-gradient(135deg,rgba(255,255,255,.08),rgba(255,255,255,.025));border:1px solid var(--line);border-radius:27px;overflow:hidden;box-shadow:var(--shadow)}.catalog-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,240px));justify-content:start;gap:18px}.catalog-card{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:linear-gradient(135deg,rgba(255,255,255,.08),rgba(255,255,255,.025));cursor:pointer;transition:transform .18s,border-color .18s;box-shadow:0 14px 35px rgba(0,0,0,.16)}.catalog-card:hover{transform:translateY(-4px);border-color:rgba(245,199,107,.55)}.catalog-card img{width:100%;aspect-ratio:9/16;height:auto;display:block;object-fit:cover}.catalog-card-info{padding:15px}.catalog-card-info h3{margin:0 0 6px;font-size:1.02rem;line-height:1.15}.catalog-card-info p{margin:0;color:var(--muted);font-size:.84rem}.catalog-card-price{margin-top:11px;color:var(--gold);font-weight:900}.catalog-detail-mode .section-head{display:flex}.catalog-detail-mode{padding-top:30px}.catalog-detail-back{margin-bottom:18px}
+    .product-media{position:relative;min-height:390px;background:#1d2a40;overflow:hidden;cursor:pointer;border:0;padding:0;width:100%;display:block}.product-media img,.product-media iframe{width:100%;height:100%;min-height:390px;object-fit:cover;display:block;border:0}.media-play{position:absolute;inset:auto auto 22px 22px;background:#fff;color:#142035;border-radius:99px;padding:10px 16px;font-weight:800;border:0;cursor:pointer}.media-play span{font-size:1.2rem;vertical-align:-1px}
+    .product-info{padding:clamp(26px,5vw,54px)}.product-kicker{color:var(--pink);font-weight:800;font-size:.82rem;text-transform:uppercase;letter-spacing:.12em}.product h3{margin:10px 0 10px;font-size:clamp(1.8rem,4vw,3rem);line-height:1.02;letter-spacing:-.06em}.product-description{color:var(--muted);max-width:560px}.benefits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:23px 0 29px}.benefit{padding:13px 14px;border-radius:14px;background:rgba(255,255,255,.055);border:1px solid var(--line);font-size:.9rem}.benefit b{display:block;color:var(--ink);margin-bottom:3px}.price-row{display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid var(--line);padding-top:22px}.price{font-size:1.75rem;font-weight:900}.price small{font-size:.8rem;color:var(--muted);font-weight:500;display:block}.price-row .btn{min-width:160px}
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.step{padding:23px;border:1px solid var(--line);border-radius:19px;background:rgba(255,255,255,.04)}.step-number{color:var(--gold);font-size:.8rem;font-weight:900;letter-spacing:.13em}.step h3{margin:12px 0 5px;font-size:1.05rem}.step p{margin:0;color:var(--muted);font-size:.91rem}
+    footer{padding:45px 0 58px;border-top:1px solid var(--line);color:var(--muted);font-size:.88rem}.footer-row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    .modal{position:fixed;inset:0;background:rgba(3,7,14,.78);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:20px;z-index:30}.modal.open{display:flex}.modal-card{width:min(620px,100%);max-height:calc(100vh - 40px);overflow:auto;background:#111c2c;border:1px solid var(--line);border-radius:25px;box-shadow:0 30px 100px rgba(0,0,0,.45);padding:26px}.modal-head{display:flex;justify-content:space-between;gap:20px;align-items:flex-start}.modal h2{margin:0;font-size:1.65rem;letter-spacing:-.04em}.close{border:0;background:rgba(255,255,255,.08);color:var(--ink);border-radius:10px;width:36px;height:36px;font-size:1.3rem;cursor:pointer}.pix-box{display:grid;grid-template-columns:170px 1fr;gap:22px;align-items:center;margin:22px 0;padding:17px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid var(--line)}.pix-qr{width:170px;height:170px;background:#fff;border-radius:10px;padding:7px;object-fit:contain}.pix-copy{display:flex;gap:7px;margin-top:10px}.pix-copy input{min-width:0;flex:1;background:#0a1321;color:var(--muted);border:1px solid var(--line);border-radius:9px;padding:9px;font:12px ui-monospace,SFMono-Regular,Menlo,monospace}.copy-btn{border:0;background:var(--green);color:#11231d;border-radius:9px;padding:0 11px;font-weight:900;cursor:pointer}.notice{margin:15px 0;padding:14px 15px;background:rgba(245,199,107,.11);border:1px solid rgba(245,199,107,.3);border-radius:13px;color:#f9df9f;font-size:.91rem}.form-grid{display:grid;gap:12px;margin-top:18px}.field label{display:block;color:#d9e0eb;font-size:.84rem;font-weight:700;margin-bottom:5px}.field input{width:100%;background:#0a1321;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:11px 12px;font:inherit}.mail-btn{width:100%;margin-top:15px}.video-modal .modal-card{padding:12px;background:#050a12}.video-modal video{display:block;width:100%;max-height:78vh;border-radius:15px;background:#000}.video-modal .close{position:absolute;top:28px;right:28px;z-index:2;background:rgba(0,0,0,.65)}
+    @media(max-width:800px){.nav{min-height:66px}.nav-links a:not(:last-child){display:none}.hero{grid-template-columns:1fr;padding-top:60px;gap:25px}.showcase{min-height:350px}.card-preview{width:min(270px,62%)}.floating-tag{right:0;top:12%}.product{grid-template-columns:1fr}.product-media,.product-media img{min-height:300px}.steps{grid-template-columns:1fr}.pix-box{grid-template-columns:1fr;justify-items:center}.pix-box>div{width:100%}}
+    body.catalog-only .hero,body.catalog-only #como-funciona,body.catalog-only footer{display:none}body.catalog-only #catalogo{min-height:calc(100vh - 76px);padding-top:54px}
+    @media(max-width:470px){.wrap{width:min(100% - 28px,1160px)}h1{font-size:2.65rem}.benefits{grid-template-columns:1fr}.price-row{align-items:stretch;flex-direction:column}.price-row .btn{width:100%}.floating-tag{font-size:.8rem}.pix-qr{width:190px;height:190px}}
+  </style>
 </head>
 <body>
-<main class="stage" aria-label="Convite interativo">
-<img class="cover" src="../1.png" alt="Convite azul com envelope">
-<button id="envelopeButton" aria-label="Abrir envelope"></button>
-<section id="videoScreen" aria-live="polite">
-<video id="video" playsinline preload="auto"><source src="../2.mp4" type="video/mp4"></video>
-</section>
-<audio id="backgroundAudio" preload="auto"><source src="../blackswan.mp3" type="audio/mpeg"></audio>
-<section id="finalScreen" aria-live="polite">
-<img class="final-image" src="../final.png" alt="Convite final">
-<a class="hotspot" id="locationLink" href="https://www.google.com/maps/place/Recanto+Verde+Espa%C3%A7o+Fest/@-19.9103701%2C-44.1222453%2C15z/data=!4m6!3m5!1s0xa6ea92d676c2d3:0xeede845ead00edd4!8m2!3d-19.9103701!4d-44.1222453!16s%2Fg%2F11b7rxjvvt?entry=ttu&amp;g_ep=EgoyMDI2MTExOC4xIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener" aria-label="Como chegar"></a>
-<a class="hotspot" id="rsvpLink" href="https://api.whatsapp.com/send?phone=5531989021151&amp;text=Ol%C3%A1!%20Estou%20entrando%20em%20contato%20para%20confirmar%20minha%20presen%C3%A7a%20na%20festa" target="_blank" rel="noopener" aria-label="Confirmar presença"></a>
-<a class="hotspot" id="giftLink" href="../presentes.png" target="_blank" rel="noopener" aria-label="Sugestões de presentes"></a>
-</section>
-</main>
-<script>
-const button=document.getElementById('envelopeButton');
-const cover=document.querySelector('.cover');
-const videoScreen=document.getElementById('videoScreen');
-const video=document.getElementById('video');
-const finalScreen=document.getElementById('finalScreen');
-const backgroundAudio=document.getElementById('backgroundAudio');
-let opened=false;
-function showFinal(){
-  video.pause();
-  videoScreen.style.display='none';
-  finalScreen.style.display='block';
-  backgroundAudio.currentTime=0;
-  backgroundAudio.muted=false;
-  backgroundAudio.play().catch(()=>{});
-}
-button.addEventListener('click',async()=>{
-  if(opened)return;
-  opened=true;
-  button.style.display='none';
-  cover.style.display='none';
-  videoScreen.style.display='flex';
-  backgroundAudio.muted=true;
-  backgroundAudio.play().catch(()=>{});
-  try{await video.play();}catch(e){video.controls=true;}
-});
-video.addEventListener('ended',showFinal);
-video.addEventListener('error',showFinal);
-</script>
+  <header class="topbar"><div class="wrap nav"><a class="brand" href="#inicio"><span class="brand-mark">M</span><span>Magaki<br>Convites</span></a><nav class="nav-links"><a href="#catalogo">Convites</a><a href="#como-funciona">Como funciona</a><a class="btn btn-secondary" href="mailto:convites.interativos.magaki@hotmail.com">Fale conosco</a></nav></div></header>
+  <main id="inicio">
+    <section class="wrap hero"><div><span class="eyebrow">Convites que emocionam</span><h1>Seu evento começa antes da festa.</h1><p>Escolha um convite interativo com vídeo, confirmação de presença, localização no Maps e sugestões de presentes. Tudo com a personalidade da sua comemoração.</p><div class="hero-actions"><a class="btn btn-primary" href="#catalogo">Ver convites</a></div><div class="hero-note">Pagamento simples por Pix · Atendimento personalizado</div></div><div class="showcase"><div class="card-preview" data-video="2.mp4" aria-label="Assistir apresentação do convite"><img src="1.png" alt="Prévia de convite interativo"><video playsinline muted loop></video><span class="play-badge">▶</span></div><div class="floating-tag">100% interativo<small>feito para compartilhar</small></div></div></section>
+    <section class="wrap section" id="catalogo"><div class="section-head"><div><span class="eyebrow">Catálogo</span><h2>Escolha sua inspiração</h2></div><p>Uma experiência bonita no celular e no WhatsApp.</p></div><div id="productCatalog"></div></section>
+    <section class="wrap section" id="como-funciona"><div class="section-head"><div><span class="eyebrow">Passo a passo</span><h2>Do pagamento ao convite no ar</h2></div></div><div class="steps"><article class="step"><span class="step-number">01 — ESCOLHA</span><h3>Veja o modelo</h3><p>Clique na imagem para assistir ao vídeo e conhecer a experiência antes de comprar.</p></article><article class="step"><span class="step-number">02 — PAGUE</span><h3>Faça o Pix</h3><p>Use o QR Code ou copie o código Pix exibido no checkout.</p></article><article class="step"><span class="step-number">03 — PERSONALIZE</span><h3>Envie os dados</h3><p>Envie o comprovante e as informações da festa para receber seu convite personalizado.</p></article></div></section>
+  </main>
+  <footer><div class="wrap footer-row"><span>© 2026 Magaki Convites Interativos</span><a href="mailto:convites.interativos.magaki@hotmail.com">convites.interativos.magaki@hotmail.com</a></div></footer>
+
+  <div class="modal" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle"><div class="modal-card"><div class="modal-head"><div><span class="eyebrow">Checkout Pix</span><h2 id="checkoutTitle">Finalize seu pedido</h2></div><button class="close" type="button" data-close="checkoutModal" aria-label="Fechar">×</button></div><p style="color:var(--muted);margin-bottom:0">Escaneie o QR Code ou copie o código Pix abaixo. O pagamento é confirmado manualmente.</p><div class="pix-box"><img class="pix-qr" id="pixQr" alt="QR Code para pagamento Pix"><div><b>Pagamento via Pix</b><div class="pix-copy"><input id="pixCode" readonly value=""><button class="copy-btn" id="copyPix" type="button">Copiar</button></div><small id="copyStatus" style="color:var(--green);display:block;margin-top:8px;min-height:18px"></small></div></div><div class="notice"><b>Depois do pagamento:</b><br>Envie o comprovante para o e-mail <b>convites.interativos.magaki@hotmail.com</b>, junto com seu nome, o número para confirmar presença, o link do endereço da festa no Maps, as sugestões de presentes e uma música em formato MP3 ou o link da música no YouTube.<br><br><b>Entrega em até 2 dias úteis.</b></div><div class="form-grid"><div class="field"><label for="buyerName">Seu nome</label><input id="buyerName" placeholder="Nome da pessoa responsável"></div><div class="field"><label for="partyPhone">Número para confirmar presença</label><input id="partyPhone" placeholder="(00) 00000-0000"></div><div class="field"><label for="mapsUrl">Link do endereço da festa no Maps</label><input id="mapsUrl" placeholder="https://maps.app.goo.gl/..."></div><div class="field"><label for="giftsUrl">Link ou informação de sugestões de presentes</label><input id="giftsUrl" placeholder="Link, texto ou 'vou enviar depois'"></div><div class="field"><label for="musicUrl">Música em MP3 ou link do YouTube</label><input id="musicUrl" placeholder="Anexe o MP3 ou cole o link do YouTube no e-mail"></div></div><a class="btn btn-primary mail-btn" id="mailButton" href="mailto:convites.interativos.magaki@hotmail.com">Enviar dados por e-mail</a></div></div>
+  <div class="modal video-modal" id="videoModal" role="dialog" aria-modal="true" aria-label="Vídeo do convite"><div class="modal-card"><button class="close" type="button" data-close="videoModal" aria-label="Fechar">×</button><video id="modalVideo" controls playsinline></video></div></div>
+
+  <script>
+    // ===== CONFIGURAÇÃO DO PRODUTO =====
+    // Troque o valor e o código Pix abaixo antes de divulgar a loja.
+    let product={name:'Convite Interativo Personalizado',price:'00,00',pix:'COLE_AQUI_O_CODIGO_PIX_COPIA_E_COLA',youtube:''};
+    const catalogBox=document.getElementById('productCatalog');
+    const catalogSection=document.getElementById('catalogo');
+    const heroSection=document.querySelector('.hero');
+    const stepsSection=document.getElementById('como-funciona');
+    let catalogItems=[];
+    function applyView(){document.body.classList.toggle('catalog-only',location.hash==='#catalogo'||location.hash.startsWith('#produto-'));}
+    applyView();
+    window.addEventListener('hashchange',applyView);
+    function youtubeId(url){try{const u=new URL(url);if(u.hostname.includes('youtu.be'))return u.pathname.slice(1).split('/')[0];if(u.searchParams.get('v'))return u.searchParams.get('v');const m=u.pathname.match(/(?:embed|shorts)\/([^/]+)/);return m?m[1]:''}catch{return ''}}
+    function youtubeThumb(url){try{const u=new URL(url);let id=u.hostname.includes('youtu.be')?u.pathname.slice(1).split('/')[0]:u.searchParams.get('v');if(!id){const m=u.pathname.match(/(?:embed|shorts)\/([^/]+)/);id=m?m[1]:''}return id?'https://img.youtube.com/vi/'+id+'/hqdefault.jpg':''}catch{return ''}}
+    function productArticle(p,i){const image=p.image||youtubeThumb(p.youtube);const features=(p.features&&p.features.length?p.features:['Imagem + vídeo','Botões interativos','Link exclusivo','Atendimento']);return '<article class="product"><button class="product-media" type="button" data-youtube="'+p.youtube+'" aria-label="Assistir ao vídeo do convite"><img src="'+image+'" alt="'+p.name+'"><span class="media-play"><span>▶</span> Assistir vídeo</span></button><div class="product-info"><span class="product-kicker">Convite interativo</span><h3>'+p.name+'</h3><p class="product-description">'+p.description+'</p><div class="benefits">'+features.map(x=>'<div class="benefit"><b>'+x+'</b>Experiência personalizada</div>').join('')+'</div><div class="price-row"><div class="price">R$ '+p.price+'<small>valor do convite</small></div><button class="btn btn-primary buy" type="button" data-product-index="'+i+'">Comprar por Pix</button></div></div></article>'}
+    function renderCatalog(items){const active=items.filter(p=>p.status==='active');catalogItems=active;if(!active.length){catalogBox.innerHTML='<p style="color:var(--muted)">Nenhum convite publicado no momento.</p>';return}catalogSection.classList.remove('catalog-detail-mode');product=active[0];catalogBox.innerHTML='<div class="catalog-grid">'+active.map((p,i)=>'<article class="catalog-card" data-product-index="'+i+'"><img src="'+(p.image||youtubeThumb(p.youtube))+'" alt="'+p.name+'"><div class="catalog-card-info"><h3>'+p.name+'</h3><p>'+p.description+'</p><div class="catalog-card-price">R$ '+p.price+'</div></div></article>').join('')+'</div>'}
+    function showCatalog(){location.hash='catalogo';applyView();if(catalogItems.length)renderCatalog(catalogItems);window.scrollTo({top:0,behavior:'smooth'})}
+    function showProduct(index){const p=catalogItems[index];if(!p)return;product=p;catalogSection.classList.add('catalog-detail-mode');catalogBox.innerHTML='<button class="btn btn-secondary catalog-detail-back" type="button">← Voltar ao catálogo</button>'+productArticle(p,index);location.hash='produto-'+(index+1);applyView();catalogSection.scrollIntoView({behavior:'smooth',block:'start'})}
+    fetch('/api/products',{headers:{'accept':'application/json'}}).then(r=>{if(!r.ok)throw new Error('api');return r.json()}).then(data=>renderCatalog(data.products||[])).catch(()=>fetch('catalogo-magaki-convites.json').then(r=>r.json()).then(renderCatalog).catch(()=>{}));
+    const checkout=document.getElementById('checkoutModal');
+    const videoModal=document.getElementById('videoModal');
+    const pixCode=document.getElementById('pixCode');
+    const pixQr=document.getElementById('pixQr');
+    function openModal(el){el.classList.add('open');document.body.style.overflow='hidden'}
+    function closeModal(el){el.classList.remove('open');if(!document.querySelector('.modal.open'))document.body.style.overflow=''}
+    function makeQr(){pixCode.value=product.pix;pixQr.src='https://api.qrserver.com/v1/create-qr-code/?size=420x420&margin=10&data='+encodeURIComponent(product.pix)}
+    document.addEventListener('click',e=>{const b=e.target.closest('.buy');if(b){makeQr();openModal(checkout)}});
+    document.addEventListener('click',e=>{const catalogLink=e.target.closest('a[href="#catalogo"]');if(catalogLink){e.preventDefault();showCatalog();return}const card=e.target.closest('.catalog-card');if(card&&!e.target.closest('.product-media'))showProduct(Number(card.dataset.productIndex));const back=e.target.closest('.catalog-detail-back');if(back)showCatalog()});
+    document.addEventListener('click',e=>{const media=e.target.closest('.product-media[data-youtube]');if(!media)return;const id=youtubeId(media.dataset.youtube);if(!id)return;e.preventDefault();media.innerHTML='<iframe src=\"https://www.youtube.com/embed/'+id+'?autoplay=1&rel=0\" title=\"Vídeo do convite\" allow=\"autoplay; encrypted-media; picture-in-picture\" allowfullscreen></iframe>';media.removeAttribute('data-youtube')});
+    document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>closeModal(document.getElementById(b.dataset.close))));
+    document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeModal(m)}));
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.modal.open').forEach(closeModal)});
+    document.getElementById('copyPix').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(product.pix);document.getElementById('copyStatus').textContent='Código Pix copiado.'}catch(e){pixCode.select();document.execCommand('copy');document.getElementById('copyStatus').textContent='Código Pix selecionado para copiar.'}});
+    const fields=['buyerName','partyPhone','mapsUrl','giftsUrl','musicUrl'];
+    fields.forEach(id=>document.getElementById(id).addEventListener('input',updateMail));
+    function updateMail(){const get=id=>document.getElementById(id).value||'(não informado)';const subject=encodeURIComponent('Comprovante — '+product.name);const body=encodeURIComponent('Olá!\n\nEstou enviando o comprovante do pagamento do convite.\n\nNome: '+get('buyerName')+'\nNúmero para confirmar presença: '+get('partyPhone')+'\nLink do Maps: '+get('mapsUrl')+'\nSugestões de presentes: '+get('giftsUrl')+'\nMúsica em MP3 ou link do YouTube: '+get('musicUrl')+'\n\nPor favor, confirmem o recebimento.');document.getElementById('mailButton').href='mailto:convites.interativos.magaki@hotmail.com?subject='+subject+'&body='+body}
+    document.querySelectorAll('[data-video]').forEach(el=>el.addEventListener('click',()=>{const src=el.dataset.video;const v=document.getElementById('modalVideo');v.src=src;openModal(videoModal);v.play().catch(()=>{})}));
+    document.querySelectorAll('.card-preview').forEach(card=>{const v=card.querySelector('video');card.addEventListener('mouseenter',()=>{v.src=card.dataset.video;v.style.display='block';card.querySelector('img').style.display='none';v.play().catch(()=>{})});card.addEventListener('mouseleave',()=>{v.pause();v.style.display='none';card.querySelector('img').style.display='block'})});
+    document.getElementById('videoModal').addEventListener('click',e=>{if(e.target.closest('.close'))document.getElementById('modalVideo').pause()});
+  </script>
 </body>
 </html>
