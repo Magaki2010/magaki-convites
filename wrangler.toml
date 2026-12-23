@@ -4,5 +4,5 @@ compatibility_date = "2026-12-23"
 [[d1_databases]]
 binding = "DB"
 database_name = "magaki-convites"
-database_id = "REPLACE_WITH_D1_DATABASE_ID"
+database_id = "d64e8a7b-f121-4312-a3f1-7ca1d74f6879"
 migrations_dir = "migrations"
