@@ -8,19 +8,19 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Convite de aniversário, Raissa!">
 <meta property="og:description" content="15 anos!">
-<meta property="og:image" content="https://convites.dpdns.org/preview.jpg">
-<meta property="og:image:url" content="https://convites.dpdns.org/preview.jpg">
-<meta property="og:image:secure_url" content="https://convites.dpdns.org/preview.jpg">
+<meta property="og:image" content="https://convites.dpdns.org/preview-raissa-whatsapp.jpg">
+<meta property="og:image:url" content="https://convites.dpdns.org/preview-raissa-whatsapp.jpg">
+<meta property="og:image:secure_url" content="https://convites.dpdns.org/preview-raissa-whatsapp.jpg">
 <meta property="og:image:alt" content="Convite de aniversário de 15 anos da Raissa">
 <meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:width" content="600">
-<meta property="og:image:height" content="1072">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:url" content="https://convites.dpdns.org/convite.da.raissa/?preview=whatsapp-v6">
 <meta property="og:site_name" content="Convite da Raissa">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Convite de aniversário, Raissa!">
 <meta name="twitter:description" content="15 anos!">
-<meta name="twitter:image" content="https://convites.dpdns.org/preview.jpg">
+<meta name="twitter:image" content="https://convites.dpdns.org/preview-raissa-whatsapp.jpg">
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%;background:#061b38}
@@ -64,22 +64,22 @@ const backgroundAudio=document.getElementById('backgroundAudio');
 fetch('/api/content?slug=raissa').then(r=>r.json()).then(({invitation:i})=>{if(!i)return;document.title=i.title;document.querySelector('meta[name="description"]').content=i.description;document.querySelector('.stage').setAttribute('aria-label',i.title);document.querySelector('.cover').src=i.cover_image;document.querySelector('#video source').src=i.video_url;document.querySelector('#video').load();document.querySelector('.final-image').src=i.final_image;document.querySelector('#backgroundAudio source').src=i.audio_url;document.querySelector('#backgroundAudio').load();document.getElementById('locationLink').href=i.maps_url;document.getElementById('rsvpLink').href=i.rsvp_url;document.getElementById('giftLink').href=i.gifts_url}).catch(()=>{});
 let opened=false;
 function showFinal(){
-  video.pause();
-  videoScreen.style.display='none';
-  finalScreen.style.display='block';
-  backgroundAudio.currentTime=0;
-  backgroundAudio.muted=false;
-  backgroundAudio.play().catch(()=>{});
+ video.pause();
+ videoScreen.style.display='none';
+ finalScreen.style.display='block';
+ backgroundAudio.currentTime=0;
+ backgroundAudio.muted=false;
+ backgroundAudio.play().catch(()=>{});
 }
 button.addEventListener('click',async()=>{
-  if(opened)return;
-  opened=true;
-  button.style.display='none';
-  cover.style.display='none';
-  videoScreen.style.display='flex';
-  backgroundAudio.muted=true;
-  backgroundAudio.play().catch(()=>{});
-  try{await video.play();}catch(e){video.controls=true;}
+ if(opened)return;
+ opened=true;
+ button.style.display='none';
+ cover.style.display='none';
+ videoScreen.style.display='flex';
+ backgroundAudio.muted=true;
+ backgroundAudio.play().catch(()=>{});
+ try{await video.play();}catch(e){video.controls=true;}
 });
 video.addEventListener('ended',showFinal);
 video.addEventListener('error',showFinal);
