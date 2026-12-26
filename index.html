@@ -45,7 +45,9 @@
     @media(max-width:800px){.nav{min-height:66px}.nav-links a:not(:last-child){display:none}.hero{grid-template-columns:1fr;padding-top:60px;gap:25px}.showcase{min-height:350px}.card-preview{width:min(270px,62%)}.floating-tag{right:0;top:12%}.product{grid-template-columns:1fr}.product-media,.product-media img{min-height:300px}.steps{grid-template-columns:1fr}.pix-box{grid-template-columns:1fr;justify-items:center}.pix-box>div{width:100%}}
     body.catalog-only .hero,body.catalog-only #como-funciona,body.catalog-only footer{display:none}body.catalog-only #catalogo{min-height:calc(100vh - 76px);padding-top:54px}
     @media(max-width:470px){.wrap{width:min(100% - 28px,1160px)}h1{font-size:2.65rem}.benefits{grid-template-columns:1fr}.price-row{align-items:stretch;flex-direction:column}.price-row .btn{width:100%}.floating-tag{font-size:.8rem}.pix-qr{width:190px;height:190px}}
-  </style>
+  
+.ai-notice{margin:20px 0 0;padding:15px 16px;border-radius:14px;background:rgba(245,199,107,.12);border:1px solid rgba(245,199,107,.38);color:#f9df9f;font-size:.9rem;line-height:1.5}.ai-notice b{color:#ffe8a9}
+</style>
 </head>
 <body>
   <header class="topbar"><div class="wrap nav"><a class="brand" href="#inicio"><span class="brand-mark">M</span><span>Magaki<br>Convites</span></a><nav class="nav-links"><a href="#catalogo">Convites</a><a href="#como-funciona">Como funciona</a><a id="contactLink" class="btn btn-secondary" href="mailto:convites.interativos.magaki@hotmail.com">Fale conosco</a></nav></div></header>
@@ -101,5 +103,37 @@
     document.querySelectorAll('.card-preview').forEach(card=>{const v=card.querySelector('video');card.addEventListener('mouseenter',()=>{v.src=card.dataset.video;v.style.display='block';card.querySelector('img').style.display='none';v.play().catch(()=>{})});card.addEventListener('mouseleave',()=>{v.pause();v.style.display='none';card.querySelector('img').style.display='block'})});
     document.getElementById('videoModal').addEventListener('click',e=>{if(e.target.closest('.close'))document.getElementById('modalVideo').pause()});
   </script>
+
+<script>
+(function(){
+  const avisoIA="Os vídeos dos convites são criados com auxílio de inteligência artificial (IA). Por isso, o resultado final após a compra pode apresentar pequenas diferenças em relação à prévia, especialmente em personagens, textos, cores, movimentos e outros detalhes visuais.";
+  function criarAviso(){
+    const el=document.createElement('div');
+    el.className='ai-notice';
+    el.setAttribute('role','note');
+    el.innerHTML='<b>Aviso importante:</b><br>'+avisoIA;
+    return el;
+  }
+  function aplicarAviso(){
+    document.querySelectorAll('.product-info').forEach(info=>{
+      if(info.querySelector('.ai-notice'))return;
+      const descricao=info.querySelector('.product-description');
+      const beneficios=info.querySelector('.benefits');
+      const aviso=criarAviso();
+      if(descricao)descricao.insertAdjacentElement('afterend',aviso);
+      else if(beneficios)beneficios.insertAdjacentElement('beforebegin',aviso);
+      else info.appendChild(aviso);
+    });
+    const checkout=document.querySelector('#checkoutModal .modal-card');
+    if(checkout&&!checkout.querySelector('.ai-notice')){
+      const aviso=criarAviso();
+      const pix=checkout.querySelector('.pix-box');
+      if(pix)pix.insertAdjacentElement('beforebegin',aviso);else checkout.appendChild(aviso);
+    }
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',aplicarAviso);else aplicarAviso();
+  new MutationObserver(aplicarAviso).observe(document.documentElement,{childList:true,subtree:true});
+})();
+</script>
 </body>
 </html>
