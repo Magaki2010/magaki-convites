@@ -47,10 +47,12 @@
     @media(max-width:470px){.wrap{width:min(100% - 28px,1160px)}h1{font-size:2.65rem}.benefits{grid-template-columns:1fr}.price-row{align-items:stretch;flex-direction:column}.price-row .btn{width:100%}.floating-tag{font-size:.8rem}.pix-qr{width:190px;height:190px}}
   
 .ai-notice{margin:20px 0 0;padding:15px 16px;border-radius:14px;background:rgba(245,199,107,.12);border:1px solid rgba(245,199,107,.38);color:#f9df9f;font-size:.9rem;line-height:1.5}.ai-notice b{color:#ffe8a9}
+
+.ai-notice{margin:20px 0 0;padding:15px 16px;border-radius:14px;background:rgba(245,199,107,.12);border:1px solid rgba(245,199,107,.38);color:#f9df9f;font-size:.9rem;line-height:1.5}.ai-notice b{color:#ffe8a9}
 </style>
 </head>
 <body>
-  <header class="topbar"><div class="wrap nav"><a class="brand" href="#inicio"><span class="brand-mark">M</span><span>Magaki<br>Convites</span></a><nav class="nav-links"><a href="#catalogo">Convites</a><a href="#como-funciona">Como funciona</a><a id="contactLink" class="btn btn-secondary" href="mailto:convites.interativos.magaki@hotmail.com">Fale conosco</a></nav></div></header>
+  <header class="topbar"><div class="wrap nav"><a class="brand" href="/"><span class="brand-mark">M</span><span>Magaki<br>Convites</span></a><nav class="nav-links"><a href="#catalogo">Convites</a><a href="#como-funciona">Como funciona</a><a id="contactLink" class="btn btn-secondary" href="mailto:convites.interativos.magaki@hotmail.com">Fale conosco</a></nav></div></header>
   <main id="inicio">
     <section class="wrap hero"><div><span id="homeEyebrow" class="eyebrow">Convites que emocionam</span><h1 id="homeTitle">Seu evento começa antes da festa.</h1><p id="homeDescription">Escolha um convite interativo com vídeo, confirmação de presença, localização no Maps e sugestões de presentes. Tudo com a personalidade da sua comemoração.</p><div class="hero-actions"><a class="btn btn-primary" href="#catalogo">Ver convites</a></div><div class="hero-note">Pagamento simples por Pix · Atendimento personalizado</div></div><div class="showcase"><div class="card-preview" data-video="2.mp4" aria-label="Assistir apresentação do convite"><img src="1.png" alt="Prévia de convite interativo"><video playsinline muted loop></video><span class="play-badge">▶</span></div><div class="floating-tag">100% interativo<small>feito para compartilhar</small></div></div></section>
     <section class="wrap section" id="catalogo"><div class="section-head"><div><span class="eyebrow">Catálogo</span><h2 id="catalogTitle">Escolha sua inspiração</h2></div><p id="catalogDescription">Uma experiência bonita no celular e no WhatsApp.</p></div><div id="productCatalog"></div></section>
@@ -103,6 +105,38 @@
     document.querySelectorAll('.card-preview').forEach(card=>{const v=card.querySelector('video');card.addEventListener('mouseenter',()=>{v.src=card.dataset.video;v.style.display='block';card.querySelector('img').style.display='none';v.play().catch(()=>{})});card.addEventListener('mouseleave',()=>{v.pause();v.style.display='none';card.querySelector('img').style.display='block'})});
     document.getElementById('videoModal').addEventListener('click',e=>{if(e.target.closest('.close'))document.getElementById('modalVideo').pause()});
   </script>
+
+<script>
+(function(){
+  const avisoIA="Os vídeos dos convites são criados com auxílio de inteligência artificial (IA). Por isso, o resultado final após a compra pode apresentar pequenas diferenças em relação à prévia, especialmente em personagens, textos, cores, movimentos e outros detalhes visuais.";
+  function criarAviso(){
+    const el=document.createElement('div');
+    el.className='ai-notice';
+    el.setAttribute('role','note');
+    el.innerHTML='<b>Aviso importante:</b><br>'+avisoIA;
+    return el;
+  }
+  function aplicarAviso(){
+    document.querySelectorAll('.product-info').forEach(info=>{
+      if(info.querySelector('.ai-notice'))return;
+      const descricao=info.querySelector('.product-description');
+      const beneficios=info.querySelector('.benefits');
+      const aviso=criarAviso();
+      if(descricao)descricao.insertAdjacentElement('afterend',aviso);
+      else if(beneficios)beneficios.insertAdjacentElement('beforebegin',aviso);
+      else info.appendChild(aviso);
+    });
+    const checkout=document.querySelector('#checkoutModal .modal-card');
+    if(checkout&&!checkout.querySelector('.ai-notice')){
+      const aviso=criarAviso();
+      const pix=checkout.querySelector('.pix-box');
+      if(pix)pix.insertAdjacentElement('beforebegin',aviso);else checkout.appendChild(aviso);
+    }
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',aplicarAviso);else aplicarAviso();
+  new MutationObserver(aplicarAviso).observe(document.documentElement,{childList:true,subtree:true});
+})();
+</script>
 
 <script>
 (function(){
