@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Maísa</title>
+<meta name="description" content="Venha comemorar esse momento especial comigo!!! 🥳🎂🎁">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Maísa">
+<meta property="og:description" content="Venha comemorar esse momento especial comigo!!! 🥳🎂🎁">
+<meta property="og:image" content="https://convites.dpdns.org/convite.do.Maísa2/preview.jpg">
+<meta property="og:image:url" content="https://convites.dpdns.org/convite.do.Maísa2/preview.jpg">
+<meta property="og:image:secure_url" content="https://convites.dpdns.org/convite.do.Maísa2/preview.jpg">
+<meta property="og:image:alt" content="Prévia do convite de Maísa">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="638">
+<meta property="og:image:height" content="1140">
+<meta property="og:url" content="https://convites.dpdns.org/convite.do.Maísa2/?preview=v2">
+<meta property="og:site_name" content="Convites interativos">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Maísa">
+<meta name="twitter:description" content="Venha comemorar esse momento especial comigo!!! 🥳🎂🎁">
+<meta name="twitter:image" content="https://convites.dpdns.org/convite.do.Maísa2/preview.jpg">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#061b38}
+body{display:flex;justify-content:center;align-items:center}
+.stage{position:relative;width:min(100vw,576px);aspect-ratio:576/1030;overflow:hidden;background:#061b38}
+.cover,.final-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+#envelopeButton{position:absolute;left:39%;top:50%;width:22%;height:12%;border:0;background:transparent;cursor:pointer}
+#envelopeButton:focus-visible{outline:3px solid #fff;outline-offset:4px}
+#videoScreen{position:absolute;inset:0;background:#000;display:none;align-items:center;justify-content:center}
+#video{width:100%;height:100%;object-fit:contain;display:block}
+#finalScreen{position:absolute;inset:0;display:none;background:#061b38}
+.hotspot{position:absolute;display:block;text-decoration:none;cursor:pointer;border:0;background:transparent;padding:0}
+.hotspot:focus-visible{outline:3px solid #fff;outline-offset:-4px;border-radius:50%}
+#skipButton{position:absolute;right:14px;bottom:18px;z-index:3;border:1px solid #d9b45b;background:rgba(6,27,56,.75);color:#f3d98b;border-radius:999px;padding:10px 16px;font:600 15px Georgia,serif;cursor:pointer;opacity:1;transition:opacity .6s}
+#skipButton.oculto{opacity:0;pointer-events:none}
+.tela{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;padding:28px 22px;text-align:center;color:#f7ead0;background:#061b38;z-index:5;overflow-y:auto;font-family:Georgia,'Times New Roman',serif}
+.tela.aberta{display:flex}
+#telaLocal{background:#061b38 url('./local.png') center/cover no-repeat}
+#telaLocal .conteudo{width:min(100%,440px)}
+#telaLocal h1{margin:0 0 8px;font-size:34px;font-weight:600;color:#f3d98b;letter-spacing:.02em;text-shadow:0 2px 10px rgba(0,0,0,.9),0 0 22px rgba(0,0,0,.75)}
+#telaLocal .sub{margin:0 0 22px;font-size:18px;line-height:1.45;color:#f7ead0;text-shadow:0 2px 10px rgba(0,0,0,.9),0 0 22px rgba(0,0,0,.75)}
+#telaLocal .botao{display:block;width:100%;margin:12px 0;padding:16px 14px;border-radius:999px;border:1px solid #d9b45b;background:transparent;color:#ffe9ad;font:600 19px Georgia,serif;text-decoration:none;cursor:pointer;text-shadow:0 2px 8px rgba(0,0,0,.9);box-shadow:0 0 0 1px rgba(0,0,0,.35),inset 0 0 18px rgba(0,0,0,.35)}
+#telaLocal .botao:active{transform:scale(.98)}
+.voltar{margin-top:20px;border:0;background:transparent;color:#f3d98b;font:600 17px Georgia,serif;cursor:pointer;padding:10px 18px;text-shadow:0 2px 8px rgba(0,0,0,.9)}
+#telaPresentes{padding:0;background:#061b38}
+#telaPresentes img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#telaPresentes .voltar{position:absolute;left:50%;transform:translateX(-50%);bottom:16px;z-index:2;border:1px solid #d9b45b;border-radius:999px;background:rgba(6,27,56,.82);color:#ffe9ad;padding:12px 26px}
+#locationLink{left:23.61%;top:83.59%;width:15.10%;height:12.23%}
+#rsvpLink{left:40.10%;top:83.59%;width:18.58%;height:12.23%}
+#giftLink{left:59.03%;top:83.59%;width:19.10%;height:12.23%}
+</style>
+</head>
+<body>
+<main class="stage" aria-label="Maísa">
+<img class="cover" src="./1.png" alt="Capa do convite de Maísa">
+<button id="envelopeButton" aria-label="Abrir convite"></button>
+<section id="videoScreen" aria-live="polite">
+<video id="video" playsinline preload="auto"><source src="./2.mp4" type="video/mp4"></video>
+<button id="skipButton" type="button">Pular abertura</button>
+</section>
+<audio id="backgroundAudio" preload="auto"><source src="./som.mp3" type="audio/mpeg"></audio>
+<section id="finalScreen" aria-live="polite">
+<img class="final-image" src="./FINAL.png" alt="Convite final de Maísa">
+<button class="hotspot" id="locationLink" type="button" aria-label="Como chegar" data-tela="telaLocal"></button>
+<a class="hotspot" id="rsvpLink" href="https://api.whatsapp.com/send?phone=5531988046070&amp;text=Ol%C3%A1!%20Estou%20entrando%20em%20contato%20para%20confirmar%20minha%20presen%C3%A7a%20%F0%9F%98%89" target="_blank" rel="noopener" aria-label="Confirmar presença"></a>
+<button class="hotspot" id="giftLink" type="button" aria-label="Sugestões de presentes" data-tela="telaPresentes"></button>
+</section>
+<section class="tela" id="telaLocal" aria-label="Como chegar">
+<div class="conteudo">
+<h1>Como chegar</h1>
+<p class="sub"><strong>Recanto Verde Espaço Fest</strong><br>Rua das vitórias régias antiga, R. Sete - Nascentes Imperiais, Contagem - MG, 32070-500<br><br>31 de dezembro de 2026</p>
+<a class="botao" href="https://maps.app.goo.gl/edsjSKqp4bayk4Wv5" target="_blank" rel="noopener">Google Maps</a>
+<a class="botao" href="https://waze.com/ul?ll=-19.9103701%2C-44.1222453&amp;navigate=yes" target="_blank" rel="noopener">Waze</a>
+<a class="botao" href="https://m.uber.com/ul/?action=setPickup&amp;pickup=my_location&amp;dropoff%5Blatitude%5D=-19.9103701&amp;dropoff%5Blongitude%5D=-44.1222453&amp;dropoff%5Bnickname%5D=Recanto%20Verde%20Espa%C3%A7o%20Fest&amp;dropoff%5Bformatted_address%5D=Rua%20das%20vit%C3%B3rias%20r%C3%A9gias%20antiga%2C%20R.%20Sete%20-%20Nascentes%20Imperiais%2C%20Contagem%20-%20MG%2C%2032070-500" target="_blank" rel="noopener">Uber</a>
+<button class="voltar" type="button" data-voltar>← Voltar</button>
+</div>
+</section>
+<section class="tela" id="telaPresentes" aria-label="Sugestões de presentes">
+<img src="./presentes.png" alt="Sugestões de presentes">
+<button class="voltar" type="button" data-voltar>← Voltar</button>
+</section>
+</main>
+<script>
+const button=document.getElementById('envelopeButton');
+const cover=document.querySelector('.cover');
+const videoScreen=document.getElementById('videoScreen');
+const video=document.getElementById('video');
+const finalScreen=document.getElementById('finalScreen');
+const audio=document.getElementById('backgroundAudio');
+let opened=false;
+function showFinal(){
+  video.pause();
+  videoScreen.style.display='none';
+  finalScreen.style.display='block';
+  audio.muted=false;
+  audio.currentTime=0;
+  audio.play().catch(()=>{});
+}
+button.addEventListener('click',async()=>{
+  if(opened)return;
+  opened=true;
+  button.style.display='none';
+  cover.style.display='none';
+  videoScreen.style.display='flex';
+  mostraSkip();
+  audio.muted=true;
+  audio.play().catch(()=>{});
+  try{await video.play();}catch(error){video.controls=true;}
+});
+video.addEventListener('ended',showFinal);
+video.addEventListener('error',showFinal);
+const skip=document.getElementById('skipButton');
+let skipTimer;
+function mostraSkip(){skip.classList.remove('oculto');clearTimeout(skipTimer);skipTimer=setTimeout(()=>skip.classList.add('oculto'),3500);}
+skip.addEventListener('click',showFinal);
+videoScreen.addEventListener('click',e=>{if(e.target!==skip)mostraSkip();});
+document.querySelectorAll('[data-tela]').forEach(b=>b.addEventListener('click',()=>{
+  document.getElementById(b.dataset.tela).classList.add('aberta');
+}));
+document.querySelectorAll('[data-voltar]').forEach(b=>b.addEventListener('click',()=>{
+  b.closest('.tela').classList.remove('aberta');
+}));
+</script>
+</body>
+</html>
